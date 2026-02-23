@@ -1,0 +1,15 @@
+services:
+  dbt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dbt
+    env_file:
+      - ./.env     # <- Load all environment variables
+    volumes:
+      - D:/CONTAINER/DATA-PLATFORM/dbt/profiles.yml:/root/.dbt/profiles.yml:ro
+      - D:/CONTAINER/DATA-PLATFORM/dbt:/usr/app/dbt:rw
+    working_dir: /usr/app/dbt
+    restart: "no"
+    networks:
+      - data-platform-network
